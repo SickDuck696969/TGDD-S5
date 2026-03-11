@@ -1,0 +1,106 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card category-card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="fas fa-folder-plus me-2"></i>Thêm Danh Mục Mới</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/categories/save}" method="post">
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Tên danh mục</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                                <input type="text" name="name" class="form-control" required 
+                                       placeholder="Ví dụ: Apple, Phụ kiện Apple...">
+                            </div>
+                            <div class="form-text">Tên này sẽ hiển thị trên menu chính.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Cấp bậc danh mục</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-sitemap"></i></span>
+                                <select name="parentId" class="form-select">
+                                    <option value="" selected>-- Là danh mục gốc (Tầng 1) --</option>
+                                    <option th:each="c : ${categories}" th:if="${c.parent == null}" 
+                                            th:value="${c.id}" th:text="${c.name}"></option>
+                                </select>
+                            </div>
+                            <div class="form-text">Chọn danh mục cha nếu đây là danh mục con (Tầng 2).</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-tgdd">
+                                <i class="fas fa-save me-2"></i>Xác Nhận Tạo Mới
+                            </button>
+                            <a th:href="@{/home}" class="btn btn-outline-secondary btn-sm border-0">Quay lại trang chủ</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --tgdd-yellow: #fed100;
+        --tgdd-dark: #333;
+    }
+
+    .category-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .card-header {
+        background-color: var(--tgdd-yellow);
+        color: var(--tgdd-dark);
+        border: none;
+        padding: 20px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-right: none;
+        color: #666;
+    }
+
+    .form-control, .form-select {
+        border-left: none;
+        padding: 12px;
+    }
+
+    .form-control:focus, .form-select:focus {
+        box-shadow: none;
+        border-color: #ced4da;
+        background-color: #fff9e6; /* Màu vàng nhạt khi focus */
+    }
+
+    .btn-tgdd {
+        background-color: var(--tgdd-yellow);
+        color: var(--tgdd-dark);
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+    }
+
+    .btn-tgdd:hover {
+        background-color: #e5bc00;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(254, 209, 0, 0.4);
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
